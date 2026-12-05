@@ -1,0 +1,78 @@
+# One entry per payee. Selectors are CSS/Playwright selectors; null = not configured yet
+# (the biller is reported as "not configured" and skipped). Fill them in with:
+#   playwright codegen <start_url>
+#
+# mode: portal  -> script logs in and downloads the bill
+# mode: inbox   -> you drop the PDF into <BILLS_DIR>/inbox named "<key>-anything.pdf"
+# months: [..]  -> only collect in these months (omit = every month)
+#
+# Portal fields:
+#   start_url   page that shows the bill when logged in
+#   logged_in   selector that exists only when logged in
+#   auto_login  true = fill user/pass from <KEY>_USER/<KEY>_PASS (only for sites WITHOUT MFA)
+#   login: {user, password, submit}   selectors used by auto_login
+#   steps       list of {goto|click|wait|fill: ..} to reach the bill
+#   download    selector that triggers the PDF download   (or)
+#   scrape      selector whose text holds amount/due date when there is no PDF
+billers:
+  consumers:
+    payee: Consumers Energy
+    mode: portal
+    start_url: https://www.consumersenergy.com/
+    auto_login: true
+    logged_in: null
+    login: {user: null, password: null, submit: null}
+    steps: []
+    download: null
+
+  dte:
+    payee: DTE Energy
+    mode: portal
+    start_url: https://newlook.dteenergy.com/
+    auto_login: true
+    logged_in: null
+    login: {user: null, password: null, submit: null}
+    steps: []
+    download: null
+
+  # MFA sites: run `python -m billpay login <key>` on a PC to save a session; re-run when it expires.
+  citi:
+    payee: Citi Costco Visa
+    mode: portal
+    card: true
+    start_url: https://www.citi.com/
+    auto_login: false
+    logged_in: null
+    steps: []
+    download: null
+
+  chase:
+    payee: Chase Amazon Visa
+    mode: portal
+    card: true
+    start_url: https://www.chase.com/
+    auto_login: false
+    logged_in: null
+    steps: []
+    download: null
+
+  amex:
+    payee: American Express
+    mode: portal
+    card: true
+    start_url: https://www.americanexpress.com/
+    auto_login: false
+    logged_in: null
+    steps: []
+    download: null
+
+  # Paper/mailed or portal-less: drop the PDF/scan in the inbox.
+  township_water:
+    payee: Township Water
+    mode: inbox
+    months: []            # TODO: the 4 months a water bill arrives, e.g. [1, 4, 7, 10]
+
+  township_tax:
+    payee: Township Property Tax
+    mode: inbox
+    months: []            # TODO: the 2 months the tax bills arrive

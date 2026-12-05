@@ -1,0 +1,12 @@
+services:
+  billpay:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: ${TZ:-America/New_York}
+    volumes:
+      - ./billers.yaml:/srv/billers.yaml:ro
+      - ./secrets:/secrets:ro          # google.json (service account key)
+      - ./state:/state                 # saved browser sessions: treat like passwords
+      - /mnt/tank/bills:/bills         # TrueNAS dataset/share for the bills (change to yours)
